@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --sidebar-bg: #0b1c3d;
+  --sidebar-active: #1d4ed8;
+  --main-bg: #f3f6fc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --accent: #3b82f6;
+  
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--main-bg);
+}
+
+body {
+  margin: 0;
+  background-color: var(--main-bg);
+}
+
+#root {
+  width: 100%;
+}
+
+@layer components {
+  .dashboard-card {
+    @apply bg-white rounded-2xl p-5 shadow-sm border border-slate-100;
+  }
+}
+
+/* Scrollbar styles matching the reference */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300;
+}
+
+/* Animations from previous version */
+@keyframes ripple {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.animate-ripple {
+  animation: ripple 2s infinite;
+}
