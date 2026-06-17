@@ -1,11 +1,12 @@
 export const INITIAL_NODES = [
-  { id: 'JUNCTION-01', location: 'North Sector A', status: 'normal', flow_in: 45.2, flow_out: 44.8 },
-  { id: 'JUNCTION-02', location: 'Industrial Zone', status: 'normal', flow_in: 120.5, flow_out: 119.2 },
-  { id: 'JUNCTION-03', location: 'Residential Block B', status: 'normal', flow_in: 32.8, flow_out: 31.5 },
-  { id: 'JUNCTION-04', location: 'Central Supply Hub', status: 'normal', flow_in: 540.2, flow_out: 538.5 },
-  { id: 'JUNCTION-05', location: 'South Pipeline-1', status: 'normal', flow_in: 18.4, flow_out: 17.9 },
-  { id: 'JUNCTION-06', location: 'East Perimeter', status: 'normal', flow_in: 65.1, flow_out: 64.2 },
+  { id: 'JUNCTION-K01', location: 'Kibera Main Supply', status: 'normal', flow_in: 45.2, flow_out: 44.8 },
+  { id: 'JUNCTION-W02', location: 'Westlands Industrial Zone', status: 'normal', flow_in: 120.5, flow_out: 119.2 },
+  { id: 'JUNCTION-K03', location: 'Kasarani Residential Block', status: 'normal', flow_in: 32.8, flow_out: 31.5 },
+  { id: 'JUNCTION-L04', location: 'Lang\'ata Reservoir Hub', status: 'normal', flow_in: 540.2, flow_out: 538.5 },
+  { id: 'JUNCTION-E05', location: 'Embakasi Pipeline-1', status: 'normal', flow_in: 18.4, flow_out: 17.9 },
+  { id: 'JUNCTION-D06', location: 'Dagoretti East Perimeter', status: 'normal', flow_in: 65.1, flow_out: 64.2 },
 ];
+
 
 export const generateTelemetry = (currentNodes) => {
   return currentNodes.map(node => {

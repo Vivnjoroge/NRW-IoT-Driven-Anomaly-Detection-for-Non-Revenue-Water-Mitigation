@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import SummaryCards from '../components/SummaryCards';
 import NetworkMap from '../components/NetworkMap';
 import AlertsPanel from '../components/AlertsPanel';
@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 
 const Dashboard = () => {
+  const [activeTab, setActiveTab] = useState('Dashboard');
   const { nodes, alerts, history, sparklines } = useMockTelemetry(3000);
 
   return (
@@ -43,15 +44,15 @@ const Dashboard = () => {
         </div>
 
         <nav className="flex-1 px-4 py-6 space-y-1">
-          <NavItem icon={LayoutDashboard} label="Dashboard" active />
-          <NavItem icon={MapIcon} label="Network Overview" />
-          <NavItem icon={Activity} label="Live Data" />
-          <NavItem icon={Bell} label="Alerts" badge="3" />
-          <NavItem icon={BarChart2} label="Analytics" />
-          <NavItem icon={FileText} label="Reports" />
-          <NavItem icon={Cpu} label="Devices" />
-          <NavItem icon={Users} label="Users" />
-          <NavItem icon={Settings} label="Settings" />
+          <NavItem icon={LayoutDashboard} label="Dashboard" active={activeTab === 'Dashboard'} onClick={() => setActiveTab('Dashboard')} />
+          <NavItem icon={MapIcon} label="Network Overview" active={activeTab === 'Network Overview'} onClick={() => setActiveTab('Network Overview')} />
+          <NavItem icon={Activity} label="Live Data" active={activeTab === 'Live Data'} onClick={() => setActiveTab('Live Data')} />
+          <NavItem icon={Bell} label="Alerts" badge="3" active={activeTab === 'Alerts'} onClick={() => setActiveTab('Alerts')} />
+          <NavItem icon={BarChart2} label="Analytics" active={activeTab === 'Analytics'} onClick={() => setActiveTab('Analytics')} />
+          <NavItem icon={FileText} label="Reports" active={activeTab === 'Reports'} onClick={() => setActiveTab('Reports')} />
+          <NavItem icon={Cpu} label="Devices" active={activeTab === 'Devices'} onClick={() => setActiveTab('Devices')} />
+          <NavItem icon={Users} label="Users" active={activeTab === 'Users'} onClick={() => setActiveTab('Users')} />
+          <NavItem icon={Settings} label="Settings" active={activeTab === 'Settings'} onClick={() => setActiveTab('Settings')} />
         </nav>
 
         <div className="p-4 mt-auto">
@@ -109,18 +110,38 @@ const Dashboard = () => {
 
         {/* Dashboard Content */}
         <div className="p-8 space-y-6">
-          <SummaryCards nodes={nodes} sparklines={sparklines} />
+          {activeTab === 'Dashboard' ? (
+            <>
+              <SummaryCards nodes={nodes} sparklines={sparklines} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 space-y-6">
-              <NetworkMap nodes={nodes} />
-              <FlowChart history={history} />
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2 space-y-6">
+                  <NetworkMap nodes={nodes} />
+                  <FlowChart history={history} />
+                </div>
+                <div className="space-y-6">
+                  <AlertsPanel alerts={alerts} />
+                  <Analytics nodes={nodes} />
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="min-h-[60vh] flex flex-col items-center justify-center bg-white rounded-3xl border border-dashed border-slate-200">
+               <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-500 mb-4">
+                  <Activity className="w-8 h-8 animate-pulse" />
+               </div>
+               <h3 className="text-xl font-bold text-slate-800 mb-2">{activeTab} View</h3>
+               <p className="text-slate-400 text-sm font-medium">This module is currently being calibrated for Kenyan region data.</p>
+               <div className="mt-8 flex gap-3">
+                  <button 
+                    onClick={() => setActiveTab('Dashboard')}
+                    className="px-6 py-2.5 bg-blue-600 text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all"
+                  >
+                    Return to Dashboard
+                  </button>
+               </div>
             </div>
-            <div className="space-y-6">
-              <AlertsPanel alerts={alerts} />
-              <Analytics nodes={nodes} />
-            </div>
-          </div>
+          )}
 
           {/* Bottom Banner */}
           <div className="bg-blue-50/50 border border-blue-100/50 p-4 rounded-2xl flex items-center justify-between">
@@ -129,7 +150,7 @@ const Dashboard = () => {
                 <Lightbulb className="w-4 h-4" />
               </div>
               <p className="text-xs font-bold text-blue-800">
-                Project NRW is protecting every drop. <span className="text-blue-500 font-medium">Real-time data. Smart decisions. Sustainable future.</span>
+                Project NRW is protecting every drop in Kenya. <span className="text-blue-500 font-medium">Real-time data. Smart decisions. Sustainable future.</span>
               </p>
             </div>
             <div className="flex items-center gap-6">
@@ -150,10 +171,13 @@ const Dashboard = () => {
   );
 };
 
-const NavItem = ({ icon: Icon, label, active, badge }) => (
-  <div className={`flex items-center gap-3 px-4 py-3 rounded-xl cursor-default transition-all group ${
-    active ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'hover:bg-slate-800 text-slate-400'
-  }`}>
+const NavItem = ({ icon: Icon, label, active, badge, onClick }) => (
+  <div 
+    onClick={onClick}
+    className={`flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all group ${
+      active ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'hover:bg-slate-800 text-slate-400'
+    }`}
+  >
     <Icon className={`w-5 h-5 ${active ? 'text-white' : 'group-hover:text-white'}`} />
     <span className={`text-xs font-semibold ${active ? 'text-white' : 'group-hover:text-white'}`}>{label}</span>
     {badge && (

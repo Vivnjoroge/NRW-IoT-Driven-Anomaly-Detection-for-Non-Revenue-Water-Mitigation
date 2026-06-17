@@ -7,7 +7,7 @@ export const useMockTelemetry = (interval = 3000) => {
     {
       id: 'initial-1',
       title: 'High Water Loss Detected',
-      details: 'Junction J4 • Zone 4',
+      details: 'Junction JUNCTION-L04 • Lang\'ata Reservoir',
       stats: 'Input: 198.6 m³/h • Output: 69.3 m³/h',
       timestamp: '2 mins ago',
       severity: 'high'
@@ -15,7 +15,7 @@ export const useMockTelemetry = (interval = 3000) => {
     {
       id: 'initial-2',
       title: 'Abnormal Flow Variation',
-      details: 'Junction J3 • Zone 3',
+      details: 'Junction JUNCTION-K03 • Kasarani',
       stats: 'Flow variation exceeds threshold (15%)',
       timestamp: '15 mins ago',
       severity: 'medium'
