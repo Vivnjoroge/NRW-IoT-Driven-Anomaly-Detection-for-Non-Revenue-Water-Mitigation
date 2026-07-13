@@ -3,20 +3,21 @@ import React from 'react';
 const NetworkMap = ({ nodes }) => {
   // Hardcoded positions to mimic the reference image map
   const positions = {
-    'JUNCTION-01': { x: 150, y: 180, color: '#10b981' },
-    'JUNCTION-02': { x: 350, y: 100, color: '#10b981' },
-    'JUNCTION-03': { x: 300, y: 250, color: '#f59e0b' },
-    'JUNCTION-04': { x: 450, y: 220, color: '#ef4444' },
-    'JUNCTION-05': { x: 550, y: 300, color: '#64748b' },
-    'JUNCTION-06': { x: 50, y: 50, color: '#10b981' },
+    'JUNCTION-K01': { x: 150, y: 180, color: '#10b981' },
+    'JUNCTION-W02': { x: 350, y: 100, color: '#10b981' },
+    'JUNCTION-K03': { x: 300, y: 250, color: '#f59e0b' },
+    'JUNCTION-L04': { x: 450, y: 220, color: '#ef4444' },
+    'JUNCTION-E05': { x: 550, y: 300, color: '#64748b' },
+    'JUNCTION-D06': { x: 70, y: 70, color: '#10b981' },
   };
 
   const connections = [
-    ['JUNCTION-01', 'JUNCTION-02'],
-    ['JUNCTION-01', 'JUNCTION-03'],
-    ['JUNCTION-02', 'JUNCTION-04'],
-    ['JUNCTION-03', 'JUNCTION-04'],
-    ['JUNCTION-04', 'JUNCTION-05'],
+    ['JUNCTION-D06', 'JUNCTION-K01'],
+    ['JUNCTION-K01', 'JUNCTION-W02'],
+    ['JUNCTION-K01', 'JUNCTION-K03'],
+    ['JUNCTION-W02', 'JUNCTION-L04'],
+    ['JUNCTION-K03', 'JUNCTION-L04'],
+    ['JUNCTION-L04', 'JUNCTION-E05'],
   ];
 
   return (

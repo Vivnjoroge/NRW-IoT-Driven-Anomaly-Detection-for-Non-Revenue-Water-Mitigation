@@ -1,16 +1,12 @@
-# React + Vite
+# Project NRW – IoT-Driven Anomaly Detection for Non-Revenue Water Mitigation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to the official repository for **Project NRW**, a real-time water-loss early warning system designed in partnership with WASREB and developed by Applied Computer Science students at Daystar University.
 
-Currently, two official plugins are available:
+## Navigation
+The entire frontend application, including comprehensive documentation, dependencies, and configuration setups, has been organized into the dedicated `frontend` folder:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **[Frontend Application Code](./frontend)**: Holds the React + Vite sources, layouts, and public assets.
+* **[Comprehensive Project Guide (`README.md`)](./frontend/README.md)**: Explains the problem statement, active pilot parameters, the 3-layer edge-telemetry cloud architecture, teams and mentors lists, and local design steps.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+*© 2026 Project NRW. All rights reserved.*
