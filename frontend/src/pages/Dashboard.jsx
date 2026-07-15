@@ -7,7 +7,8 @@ import Analytics from '../components/Analytics';
 import NodeGrid from '../components/NodeGrid';
 import DeviceManager from '../components/DeviceManager';
 import AlertsTab from '../components/AlertsTab';
-import { useMockTelemetry } from '../hooks/useMockTelemetry';
+import { useTelemetry } from '../hooks/useTelemetry';
+import { simulateLeak } from '../lib/api';
 import { 
   LayoutDashboard, 
   Map as MapIcon, 
@@ -34,7 +35,7 @@ import {
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('Dashboard');
-  const { nodes, alerts, history, sparklines } = useMockTelemetry(3000);
+  const { nodes, alerts, history, sparklines, backendStatus } = useTelemetry(3000);
   
   // Dynamic calendar date and time
   const [currentDateTime, setCurrentDateTime] = React.useState(new Date());
@@ -63,20 +64,29 @@ const Dashboard = () => {
   const [simulationStatus, setSimulationStatus] = useState("Inactive");
   const [injectedAlerts, setInjectedAlerts] = useState([]);
   
-  const handleSimulationTrigger = () => {
-    setSimulationStatus("Simulating Major Leak...");
-    const customAlert = {
-      id: `manual-leak-${Date.now()}`,
-      title: 'Simulated Trunk Burst',
-      details: 'Junction JUNCTION-W02 • Westlands Industrial Zone',
-      stats: 'Input: 120.5 m³/h • Output: 25.0 m³/h',
-      timestamp: 'Just now',
-      severity: 'high'
-    };
-    setInjectedAlerts(prev => [customAlert, ...prev]);
-    setTimeout(() => {
-      setSimulationStatus("Active (Anomalies Injected)");
-    }, 1000);
+  const handleSimulationTrigger = async () => {
+    setSimulationStatus('Sending to backend...');
+    try {
+      await simulateLeak({
+        node_id: 'JUNCTION-W02',
+        location: 'Westlands Industrial Zone',
+        flow_in: 120.5,
+        flow_out: 25.0,
+      });
+      setSimulationStatus('Active (Anomalies Injected)');
+    } catch (_) {
+      // Backend unreachable — fall back to local inject
+      const customAlert = {
+        id: `manual-leak-${Date.now()}`,
+        title: 'Simulated Trunk Burst',
+        details: 'Junction JUNCTION-W02 • Westlands Industrial Zone',
+        stats: 'Input: 120.5 m³/h • Output: 25.0 m³/h',
+        timestamp: 'Just now',
+        severity: 'high',
+      };
+      setInjectedAlerts(prev => [customAlert, ...prev]);
+      setSimulationStatus('Active (Local Fallback)');
+    }
   };
 
   const combinedAlerts = [...injectedAlerts, ...alerts];
@@ -140,6 +150,20 @@ const Dashboard = () => {
             </div>
 
             <div className="flex items-center gap-6">
+               {/* Backend status badge */}
+               <div className={`flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
+                 backendStatus === 'live'
+                   ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
+                   : backendStatus === 'fallback'
+                   ? 'bg-amber-50 text-amber-600 border-amber-200'
+                   : 'bg-slate-50 text-slate-400 border-slate-200'
+               }`}>
+                 <span className={`w-1.5 h-1.5 rounded-full ${
+                   backendStatus === 'live' ? 'bg-emerald-500 animate-pulse' :
+                   backendStatus === 'fallback' ? 'bg-amber-500' : 'bg-slate-300'
+                 }`} />
+                 {backendStatus === 'live' ? 'API Live' : backendStatus === 'fallback' ? 'Mock Mode' : 'Connecting…'}
+               </div>
                <div className="relative">
                   <Bell className="w-5 h-5 text-slate-400 cursor-pointer hover:text-slate-655" onClick={() => setActiveTab('Alert Center')} />
                   <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-[8px] font-black rounded-full flex items-center justify-center border-2 border-white">
